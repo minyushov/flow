@@ -17,11 +17,20 @@
 package flow.sample.helloworld
 
 import android.content.Context
+import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import flow.flow
 import flow.withFlow
 
 class HelloWorldActivity : AppCompatActivity() {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+  }
 
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
@@ -29,9 +38,5 @@ class HelloWorldActivity : AppCompatActivity() {
         activity = this
       )
     )
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
   }
 }

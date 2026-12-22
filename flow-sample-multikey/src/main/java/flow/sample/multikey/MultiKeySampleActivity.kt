@@ -3,7 +3,9 @@ package flow.sample.multikey
 import android.app.Application
 import android.app.Dialog
 import android.content.Context
+import android.os.Bundle
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import flow.DefaultKeyDispatcher
@@ -19,6 +21,13 @@ import flow.withFlow
  */
 class MultiKeySampleActivity : AppCompatActivity() {
 
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+  }
+
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
       baseContext.withFlow(
@@ -30,10 +39,6 @@ class MultiKeySampleActivity : AppCompatActivity() {
         defaultKey = ScreenOne()
       )
     )
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
   }
 
   private inner class Changer : KeyChanger {
@@ -60,6 +65,7 @@ class MultiKeySampleActivity : AppCompatActivity() {
       }
 
       val mainView = TextView(incomingContexts[mainKey])
+      mainView.fitsSystemWindows = true
       if (mainKey is ScreenOne) {
         mainView.setOnClickListener { flow.set(DialogScreen(mainKey)) }
       } else {
@@ -106,5 +112,4 @@ class MultiKeySampleActivity : AppCompatActivity() {
       visibleDialog = null
     }
   }
-
 }

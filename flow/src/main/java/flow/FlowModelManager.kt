@@ -1,6 +1,5 @@
 package flow
 
-@Mockable
 class FlowModelManager(
   private val scopes: List<FlowModelScope>
 ) {

@@ -18,11 +18,21 @@ package flow.sample.orientation
 
 import android.content.Context
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import flow.flow
 import flow.withFlow
 
-class OrientationSampleActivity : AppCompatActivity() {
+class OrientationSampleActivity : AppCompatActivity(R.layout.orientation_activity_frame) {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+    OrientationSampleDispatcher.finishPendingTraversal()
+  }
+
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
       baseContext.withFlow(
@@ -32,15 +42,4 @@ class OrientationSampleActivity : AppCompatActivity() {
       )
     )
   }
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
-    setContentView(R.layout.orientation_activity_frame)
-    OrientationSampleDispatcher.finishPendingTraversal()
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
-  }
-
 }

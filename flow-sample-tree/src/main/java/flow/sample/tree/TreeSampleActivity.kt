@@ -17,12 +17,16 @@
 package flow.sample.tree
 
 import android.content.Context
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import flow.DefaultKeyDispatcher
 import flow.Direction
 import flow.KeyChanger
@@ -37,6 +41,27 @@ import flow.withFlow
 
 class TreeSampleActivity : AppCompatActivity() {
 
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+  }
+
+  override fun onPostCreate(savedInstanceState: Bundle?) {
+    super.onPostCreate(savedInstanceState)
+    // Keep insets on the persistent container as each traversal replaces its child.
+    val content = findViewById<View>(android.R.id.content)
+    ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+      val safeArea = insets.getInsets(
+        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+      )
+      view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom)
+      insets
+    }
+    content.requestApplyInsets()
+  }
+
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
       baseContext.withFlow(
@@ -49,10 +74,6 @@ class TreeSampleActivity : AppCompatActivity() {
         defaultKey = WelcomeScreen()
       )
     )
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
   }
 
   private inner class Changer : KeyChanger {
@@ -100,5 +121,4 @@ class TreeSampleActivity : AppCompatActivity() {
       return view
     }
   }
-
 }

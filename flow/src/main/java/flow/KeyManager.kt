@@ -19,7 +19,6 @@ package flow
 import java.util.ArrayList
 import java.util.LinkedHashMap
 
-@Mockable
 class KeyManager(
   servicesFactories: List<ServicesFactory>
 ) {

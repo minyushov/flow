@@ -18,16 +18,19 @@ package flow.sample.basic
 
 import android.content.Context
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import flow.HistoryCallback
 import flow.flow
 import flow.withFlow
 
-class BasicSampleActivity : AppCompatActivity(), HistoryCallback {
+class BasicSampleActivity : AppCompatActivity(R.layout.sample_activity), HistoryCallback {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    setContentView(R.layout.sample_activity)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
   }
 
   override fun attachBaseContext(baseContext: Context) {
@@ -42,11 +45,6 @@ class BasicSampleActivity : AppCompatActivity(), HistoryCallback {
     )
   }
 
-  override fun onBackPressed() {
-    flow.goBack()
-  }
-
-  override fun onHistoryCleared() {
-    super.onBackPressed()
-  }
+  override fun onHistoryCleared() =
+    finish()
 }

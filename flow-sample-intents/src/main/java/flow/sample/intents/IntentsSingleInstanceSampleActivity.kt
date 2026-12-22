@@ -18,12 +18,22 @@ package flow.sample.intents
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import flow.flow
 import flow.onNewFlowIntent
 import flow.withFlow
 
 class IntentsSingleInstanceSampleActivity : AppCompatActivity() {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+  }
+
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
       baseContext.withFlow(
@@ -37,9 +47,5 @@ class IntentsSingleInstanceSampleActivity : AppCompatActivity() {
     if (!onNewFlowIntent(intent)) {
       super.onNewIntent(intent)
     }
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
   }
 }

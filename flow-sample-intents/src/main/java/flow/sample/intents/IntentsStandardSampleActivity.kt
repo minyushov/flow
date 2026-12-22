@@ -17,11 +17,20 @@
 package flow.sample.intents
 
 import android.content.Context
+import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import flow.flow
 import flow.withFlow
 
 class IntentsStandardSampleActivity : AppCompatActivity() {
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() = flow.goBack()
+    })
+  }
 
   override fun attachBaseContext(baseContext: Context) {
     super.attachBaseContext(
@@ -30,9 +39,5 @@ class IntentsStandardSampleActivity : AppCompatActivity() {
         keyParceler = StringParceler()
       )
     )
-  }
-
-  override fun onBackPressed() {
-    flow.goBack()
   }
 }
